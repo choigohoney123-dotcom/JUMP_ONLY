@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131b">
+  <title>JUMP ONLY | Version Archive</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10131b; --panel:#191f2b; --panel2:#202838; --line:#30394a; --text:#f4f6fb; --muted:#a7b0c0; --accent:#8b9cff; --green:#70d6a1; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% -20%,#293451 0%,var(--bg) 55%); color:var(--text); font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif; }
+    .wrap { width:min(900px,calc(100% - 32px)); margin:0 auto; padding:52px 0 64px; }
+    header { margin-bottom:30px; }
+    .eyebrow { color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.18em; }
+    h1 { margin:8px 0 5px; font-size:clamp(32px,7vw,48px); letter-spacing:-.04em; }
+    .subtitle { color:var(--muted); margin:0; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:28px 0 14px; }
+    .topline h2 { font-size:17px; margin:0; }
+    .count { color:var(--muted); font-size:13px; }
+    .list { display:grid; gap:12px; }
+    .version { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:19px 20px; background:linear-gradient(135deg,var(--panel),#151b25); border:1px solid var(--line); border-radius:16px; }
+    .version.latest { border-color:#6576d8; box-shadow:0 0 0 1px #6576d833,0 12px 35px #0003; }
+    .info { min-width:0; }
+    .name { display:flex; align-items:center; gap:9px; flex-wrap:wrap; font-size:18px; font-weight:800; }
+    .desc { margin-top:5px; color:var(--muted); font-size:13px; }
+    .tag { border-radius:999px; padding:3px 8px; color:#101b16; background:var(--green); font-size:10px; font-weight:900; letter-spacing:.04em; }
+    .download { flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:112px; padding:10px 14px; border-radius:10px; background:var(--accent); color:#101321; text-decoration:none; font-size:13px; font-weight:800; transition:transform .15s,filter .15s; }
+    .download:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    .note { margin-top:24px; padding:17px 19px; border:1px solid var(--line); border-radius:14px; background:#151b25; color:var(--muted); font-size:13px; line-height:1.65; }
+    .note strong { color:var(--text); }
+    .patches { margin-top:34px; }
+    .patches h2 { margin:0 0 6px; font-size:20px; }
+    .patch-intro { margin:0 0 14px; color:var(--muted); font-size:13px; }
+    .patch-list { display:grid; gap:10px; }
+    details.patch { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    details.patch[open] { border-color:#56658f; }
+    details.patch summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 17px; cursor:pointer; list-style:none; font-weight:800; }
+    details.patch summary::-webkit-details-marker { display:none; }
+    details.patch summary::after { content:'＋'; color:var(--accent); font-size:18px; }
+    details.patch[open] summary::after { content:'−'; }
+    .patch-body { padding:0 18px 16px; color:var(--muted); font-size:13px; line-height:1.8; }
+    .patch-body ul { margin:0; padding-left:19px; }
+    .patch-badge { color:var(--accent); font-size:11px; font-weight:800; letter-spacing:.04em; }
+    footer { margin-top:30px; text-align:center; color:#778196; font-size:12px; }
+    @media(max-width:520px) { .wrap{padding-top:36px}.version{padding:15px;gap:10px}.name{font-size:16px}.download{min-width:88px;padding:10px 11px;font-size:12px}.desc{font-size:12px} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">GAME VERSION ARCHIVE</div>
+      <h1>🎮 JUMP ONLY</h1>
+      <p class="subtitle">원하는 버전을 선택해 다운로드하세요.</p>
+    </header>
+
+    <div class="topline">
+      <h2>버전 목록</h2>
+      <span class="count">총 7개 버전</span>
+    </div>
+
+    <section class="list" aria-label="게임 버전 목록">
+      <article class="version latest">
+        <div class="info">
+          <div class="name">v.1.2.0 <span class="tag">LATEST</span></div>
+          <div class="desc">맵 메이커 추가 및 다양한 기능 개선</div>
+        </div>
+        <a class="download" href="./JUMP_ONLY%20v.1.2.0%20.html" download>다운로드 ↓</a>
+      </article>
+
+      <article class="version">
+        <div class="info"><div class="name">v.1.1.3</div><div class="desc">이전 버전</div></div>
+        <a class="download" href="./JUMP_ONLY%20v.1.1.3%20.html" download>다운로드 ↓</a>
+      </article>
+
+      <article class="version">
+        <div class="info"><div class="name">v.1.1.2</div><div class="desc">HUD 표시 개선</div></div>
+        <a class="download" href="./JUMP_ONLY%20v.1.1.2%20.html" download>다운로드 ↓</a>
+      </article>
+      <article class="version">
+        <div class="info"><div class="name">v.1.1.1</div><div class="desc">게임 데이터 초기화 확인 기능</div></div>
+        <a class="download" href="./JUMP_ONLY%20v.1.1.1%20.html" download>다운로드 ↓</a>
+      </article>
+
+      <article class="version">
+        <div class="info"><div class="name">v.1.0.2</div><div class="desc">이전 버전</div></div>
+        <a class="download" href="./JUMP_ONLY%20v.1.0.2%20.html" download>다운로드 ↓</a>
+      </article>
+
+      <article class="version">
+        <div class="info"><div class="name">v.1.0.1</div><div class="desc">이전 버전</div></div>
+        <a class="download" href="./JUMP_ONLY%20v.1.0.1%20.html" download>다운로드 ↓</a>
+      </article>
+
+      <article class="version">
+        <div class="info"><div class="name">v.1.0.0</div><div class="desc">최초 보관 버전</div></div>
+        <a class="download" href="./JUMP_ONLY%20v.1.0.0%20.html" download>다운로드 ↓</a>
+      </article>
+    </section>
+
+    <section class="patches" aria-label="버전별 업데이트 내역">
+      <h2>📋 업데이트 내역</h2>
+      <p class="patch-intro">각 버전을 누르면 해당 버전에서 추가·변경된 주요 기능을 볼 수 있습니다.</p>
+      <div class="patch-list">
+        <details class="patch" open>
+          <summary><span>v.1.2.0 <span class="patch-badge">LATEST · 대규모 업데이트</span></span></summary>
+          <div class="patch-body"><ul>
+            <li>맵 메이커와 내 맵 보관함 추가</li>
+            <li>장애물·특수 오브젝트 배치, 선택, 이동 및 크기·속성 편집</li>
+            <li>맵 테마와 배경 색상·무늬 커스터마이징</li>
+            <li>맵 저장, 테스트 플레이, Base64 공유 코드 가져오기·내보내기</li>
+            <li>움직이는 오브젝트와 특수 구역을 편집할 수 있는 기능 확장</li>
+          </ul></div>
+        </details>
+        <details class="patch">
+          <summary><span>v.1.1.3 <span class="patch-badge">플래피 모드 추가</span></span></summary>
+          <div class="patch-body"><ul>
+            <li>횡스크롤 방식의 플래피 점프 모드 추가</li>
+            <li>스테이지 진행도 표시 및 스테이지 스킵권 사용 기능 추가</li>
+            <li>개발자 코드 입력 기능 추가</li>
+            <li>모드 선택 화면에 무한·레이스·플래피 모드 안내 개선</li>
+          </ul></div>
+        </details>
+        <details class="patch">
+          <summary>v.1.1.2</summary>
+          <div class="patch-body"><ul>
+            <li>HUD의 별 표시 영역을 보스 표시 영역으로 변경</li>
+          </ul></div>
+        </details>
+        <details class="patch">
+          <summary>v.1.1.1</summary>
+          <div class="patch-body"><ul>
+            <li>게임 초기화 전 확인 화면 추가</li>
+            <li>초기화 취소 및 최종 실행 버튼 추가</li>
+            <li>삭제되는 진행 기록과 데이터 안내 강화</li>
+          </ul></div>
+        </details>
+        <details class="patch">
+          <summary>v.1.0.2</summary>
+          <div class="patch-body"><ul>
+            <li>세이브 코드 복사·불러오기 UI 정리</li>
+            <li>다른 파일이나 기기로 기록을 옮기는 기능 안내 개선</li>
+          </ul></div>
+        </details>
+        <details class="patch">
+          <summary>v.1.0.1</summary>
+          <div class="patch-body"><ul>
+            <li>게임 기록 백업 및 불러오기 기능 추가</li>
+            <li>세이브 코드 복사와 코드 입력을 통한 기록 복원 지원</li>
+          </ul></div>
+        </details>
+        <details class="patch">
+          <summary>v.1.0.0 <span class="patch-badge">최초 보관 버전</span></summary>
+          <div class="patch-body"><ul>
+            <li>JUMP ONLY 초기 보관 버전</li>
+            <li>월드 진행, 무한 모드, 레이스 및 기본 게임 시스템 포함</li>
+          </ul></div>
+        </details>
+      </div>
+    </section>
+
+    <aside class="note">
+      <strong>안내</strong><br>
+      각 버전은 HTML 파일로 제공됩니다. 다운로드한 파일을 브라우저에서 열어 실행할 수 있습니다.
+      새 버전을 추가할 때는 HTML 파일을 저장소에 업로드하고 이 페이지에 해당 버전의 다운로드 항목을 추가하세요.
+    </aside>
+    <footer>JUMP ONLY · VERSION ARCHIVE</footer>
+  </main>
+</body>
+</html>
